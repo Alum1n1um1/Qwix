@@ -393,7 +393,7 @@ private fun ScoreBoard(game: Game, me: String) {
             LazyColumn(Modifier.weight(1f)) {
                 items(game.players, key = { it }) { uid ->
                     val sheet = game.sheetOf(uid)
-                    val isActive = uid == game.currentPlayerId
+                    val isActive = uid == game.currentPlayerId && game.status == GameStatus.PLAYING
                     val done = game.phase == TurnPhase.DECIDE && uid in game.whiteDone &&
                         (!isActive || game.colorDone)
                     ScoreRow(
@@ -439,9 +439,10 @@ private fun ScoreRow(
 @Composable
 private fun FinishedContent(game: Game, me: String, onBack: () -> Unit) {
     val ranking = QwixRules.ranking(game)
+    Column(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .weight(1f)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -472,6 +473,9 @@ private fun FinishedContent(game: Game, me: String, onBack: () -> Unit) {
             )
         }
         Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Retour aux parties") }
+    }
+        // Même tableau qu'en cours de partie : croix par ligne, pénalités et score de chacun.
+        ScoreBoard(game, me)
     }
 }
 

@@ -6,6 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Qwix : jeu de dés **Qwixx** multijoueur en ligne (Android, Kotlin, Jetpack Compose, Firebase Auth + Firestore). UI et textes en français. L'architecture reprend celle du projet voisin `../Alpha-FocusParty` (MVVM, singleton `Database`, une factory par ViewModel, navigation par routes string). Le temps réel fonctionne comme le chrono de FocusParty : l'état partagé vit dans Firestore et chaque client l'écoute avec un snapshot listener.
 
+## Workflow après chaque modification demandée
+
+Dès qu'une modification compile (et que les tests passent) :
+1. Augmenter la version dans `app/build.gradle.kts` : `versionCode` +1 et `versionName` (+0.1 pour une évolution ou un correctif, ex. `1.1` → `1.2`).
+2. Committer avec un message Conventional Commits en français (`feat: …`, `fix: …`, `refactor: …`, `docs: …`).
+3. Lancer `./release.sh` : il pousse la branche et publie la GitHub Release avec l'APK (les joueurs reçoivent la mise à jour au lancement). Pour un changement sans effet sur l'app (README, CLAUDE.md…), ne pas changer la version : simplement committer et `git push`.
+
 ## Commandes
 
 Windows / Git Bash. Si `java` n'est pas dans le PATH : `export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"`.
