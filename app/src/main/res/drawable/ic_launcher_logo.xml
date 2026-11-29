@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de l'app, rétréci pour tenir dans la zone visible (72dp sur 108dp) des icônes adaptatives. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher_photo"
+    android:inset="18%" />

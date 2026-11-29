@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// À copier dans Firebase Console > Firestore Database > Règles
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /Users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /games/{gameId} {
+      allow read: if request.auth != null;
+      // On ne crée une partie qu'en tant qu'hôte et unique joueur
+      allow create: if request.auth != null
+                    && request.resource.data.hostId == request.auth.uid
+                    && request.resource.data.players == [request.auth.uid];
+      // Joueurs de la partie, ou joueur qui s'ajoute (rejoindre)
+      allow update: if request.auth != null
+                    && (request.auth.uid in resource.data.players
+                        || request.auth.uid in request.resource.data.players);
+      allow delete: if request.auth != null && request.auth.uid in resource.data.players;
+    }
+  }
+}

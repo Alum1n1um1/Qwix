@@ -1,0 +1,4 @@
+<resources>
+    <!-- L'UI est 100% Jetpack Compose : ce thème ne sert qu'à la fenêtre de démarrage. -->
+    <style name="Theme.Qwix" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
