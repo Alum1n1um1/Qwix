@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Signature release (mot de passe du keystore)
+keystore.properties
+*.jks
+
+# APK publiés par release.sh
+/build-release

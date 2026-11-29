@@ -1,6 +1,15 @@
 package com.example.qwix.ui.navigation
 
 import androidx.compose.runtime.Composable
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.example.qwix.utils.UpdateChecker
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
@@ -54,6 +63,31 @@ fun AppNavigation(
         }
         auth.addAuthStateListener(listener)
         onDispose { auth.removeAuthStateListener(listener) }
+    }
+
+    // Au lancement : y a-t-il une version plus récente publiée sur GitHub ?
+    var update by remember { mutableStateOf<UpdateChecker.Update?>(null) }
+    LaunchedEffect(Unit) {
+        update = UpdateChecker.check(UpdateChecker.installedVersion(context))
+    }
+    update?.let { u ->
+        AlertDialog(
+            onDismissRequest = { update = null },
+            title = { Text("Mise à jour disponible") },
+            text = {
+                Text("La version ${u.version} de Qwix est disponible (tu as la ${UpdateChecker.installedVersion(context)}). " +
+                    "Télécharge l'APK puis ouvre-le pour l'installer.")
+            },
+            confirmButton = {
+                Button(onClick = {
+                    update = null
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.downloadUrl)))
+                }) { Text("Télécharger") }
+            },
+            dismissButton = {
+                TextButton(onClick = { update = null }) { Text("Plus tard") }
+            }
+        )
     }
 
     NavHost(navController = navController, startDestination = start) {

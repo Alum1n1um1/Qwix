@@ -18,6 +18,8 @@ Windows / Git Bash. Si `java` n'est pas dans le PATH : `export JAVA_HOME="/c/Pro
 ./gradlew lint
 ```
 
+**Releases** : `./release.sh` (après avoir augmenté `versionCode`/`versionName` dans `app/build.gradle.kts` et committé) teste, construit l'APK signé et crée la GitHub Release `vX.Y` avec l'APK. Au lancement, `utils/UpdateChecker` lit la dernière release via l'API GitHub et propose le téléchargement si elle est plus récente. La signature release vient de `keystore.properties` (non versionné, pointe vers `~/.android/qwix-release.jks`) ; sans ce fichier, le build release retombe sur la clé de debug.
+
 Le build exige `app/google-services.json` (fourni par la console Firebase, package `com.example.qwix`). Sans lui, la tâche `processDebugGoogleServices` échoue.
 
 ## Build
