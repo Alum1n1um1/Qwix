@@ -7,6 +7,7 @@ import com.example.qwix.viewmodel.GameListViewModel
 import com.example.qwix.viewmodel.GameViewModel
 import com.example.qwix.viewmodel.LoginViewModel
 import com.example.qwix.viewmodel.RegisterViewModel
+import com.example.qwix.viewmodel.StatsViewModel
 
 // Une factory par ViewModel, comme dans FocusParty.
 
@@ -52,6 +53,19 @@ class GameViewModelFactory(
         if (modelClass.isAssignableFrom(GameViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
             return GameViewModel(db, gameId) as T
+        }
+        error("Unknown VM: $modelClass")
+    }
+}
+
+class StatsViewModelFactory(
+    private val db: Database,
+    private val uid: String
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(StatsViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return StatsViewModel(db, uid) as T
         }
         error("Unknown VM: $modelClass")
     }

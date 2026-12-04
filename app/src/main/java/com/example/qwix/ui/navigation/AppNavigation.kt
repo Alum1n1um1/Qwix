@@ -31,6 +31,9 @@ import com.example.qwix.view.GameListScreen
 import com.example.qwix.view.GameScreen
 import com.example.qwix.view.LoginScreen
 import com.example.qwix.view.RegisterScreen
+import com.example.qwix.view.StatsScreen
+import com.example.qwix.viewmodel.StatsViewModel
+import com.example.qwix.viewmodel.factories.StatsViewModelFactory
 import com.example.qwix.viewmodel.GameListViewModel
 import com.example.qwix.viewmodel.GameViewModel
 import com.example.qwix.viewmodel.LoginViewModel
@@ -144,6 +147,7 @@ fun AppNavigation(
             GameListScreen(
                 vm = vm,
                 onOpenGame = { id -> navController.navigate("Game/$id") { launchSingleTop = true } },
+                onOpenStats = { navController.navigate("Stats/${vm.myUid}") { launchSingleTop = true } },
                 onLoggedOut = {
                     navController.navigate("Login") {
                         popUpTo("GameList") { inclusive = true }
@@ -161,6 +165,7 @@ fun AppNavigation(
             val vm: GameViewModel = viewModel(factory = GameViewModelFactory(db, gameId))
             GameScreen(
                 vm = vm,
+                onOpenStats = { uid -> navController.navigate("Stats/$uid") { launchSingleTop = true } },
                 onBack = {
                     // Retour à la liste des parties, même si la pile a été reconstruite.
                     if (!navController.popBackStack("GameList", inclusive = false)) {
@@ -171,6 +176,16 @@ fun AppNavigation(
                     }
                 }
             )
+        }
+
+        // Statistiques d'un joueur
+        composable(
+            route = "Stats/{uid}",
+            arguments = listOf(navArgument("uid") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val uid = backStackEntry.arguments?.getString("uid") ?: ""
+            val vm: StatsViewModel = viewModel(factory = StatsViewModelFactory(db, uid))
+            StatsScreen(vm = vm, onBack = { navController.popBackStack() })
         }
     }
 }

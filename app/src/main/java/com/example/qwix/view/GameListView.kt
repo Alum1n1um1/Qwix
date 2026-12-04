@@ -68,6 +68,7 @@ import com.example.qwix.viewmodel.GameListViewModel
 fun GameListScreen(
     vm: GameListViewModel,
     onOpenGame: (String) -> Unit,
+    onOpenStats: () -> Unit,
     onLoggedOut: () -> Unit
 ) {
     val myGames by vm.myGames.collectAsStateWithLifecycle()
@@ -96,6 +97,7 @@ fun GameListScreen(
                     }
                 },
                 actions = {
+                    TextButton(onClick = onOpenStats) { Text("Mes stats") }
                     IconButton(onClick = { confirmLogout = true }) {
                         Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Déconnexion")
                     }

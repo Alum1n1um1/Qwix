@@ -1,5 +1,7 @@
 package com.example.qwix.view
 
+import androidx.compose.foundation.clickable
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,7 +77,7 @@ import com.example.qwix.viewmodel.GameViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GameScreen(vm: GameViewModel, onBack: () -> Unit) {
+fun GameScreen(vm: GameViewModel, onOpenStats: (String) -> Unit, onBack: () -> Unit) {
     val game by vm.game.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -120,7 +122,7 @@ fun GameScreen(vm: GameViewModel, onBack: () -> Unit) {
                 g == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 g.status == GameStatus.WAITING -> WaitingRoom(g, vm.myUid, onStart = vm::startGame)
                 g.status == GameStatus.PLAYING -> PlayingContent(g, vm)
-                else -> FinishedContent(g, vm.myUid, onBack = onBack)
+                else -> FinishedContent(g, vm.myUid, onOpenStats = onOpenStats, onBack = onBack)
             }
         }
     }
@@ -437,7 +439,7 @@ private fun ScoreRow(
 // ---------------------------------------------------------------- Fin de partie
 
 @Composable
-private fun FinishedContent(game: Game, me: String, onBack: () -> Unit) {
+private fun FinishedContent(game: Game, me: String, onOpenStats: (String) -> Unit, onBack: () -> Unit) {
     val ranking = QwixRules.ranking(game)
     Column(Modifier.fillMaxSize()) {
     Column(
@@ -451,7 +453,7 @@ private fun FinishedContent(game: Game, me: String, onBack: () -> Unit) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ranking.forEachIndexed { i, (uid, score) ->
-                    Row {
+                    Row(Modifier.fillMaxWidth().clickable { onOpenStats(uid) }) {
                         Text(
                             (if (i == 0) "🏆 " else "${i + 1}. ") + game.nameOf(uid) + if (uid == me) " (toi)" else "",
                             modifier = Modifier.weight(1f),
@@ -462,6 +464,7 @@ private fun FinishedContent(game: Game, me: String, onBack: () -> Unit) {
                 }
             }
         }
+        Text("Touche un joueur pour voir ses statistiques.", style = MaterialTheme.typography.bodySmall)
         if (game.lastEvent.isNotBlank()) Text(game.lastEvent, style = MaterialTheme.typography.bodySmall)
         if (me in game.players) {
             Text("Ta feuille", style = MaterialTheme.typography.titleSmall)
