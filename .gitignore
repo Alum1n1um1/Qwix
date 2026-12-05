@@ -20,3 +20,9 @@ keystore.properties
 
 # APK publiés par release.sh
 /build-release
+
+# Outils (migration de comptes)
+/tools/node_modules
+/tools/package*.json
+*service-account*.json
+*-firebase-adminsdk-*.json

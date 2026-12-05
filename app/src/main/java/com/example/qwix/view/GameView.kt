@@ -180,8 +180,28 @@ private fun WaitingRoom(game: Game, myUid: String, onStart: () -> Unit) {
             onCellClick = { _, _ -> }
         )
         if (game.hostId == myUid) {
+            var confirmSolo by rememberSaveable { mutableStateOf(false) }
+            if (confirmSolo) {
+                AlertDialog(
+                    onDismissRequest = { confirmSolo = false },
+                    title = { Text("Jouer seul ?") },
+                    text = {
+                        Text("Tu es le seul joueur de cette partie : personne ne pourra la rejoindre une fois lancée. " +
+                            "Elle comptera quand même dans tes statistiques.")
+                    },
+                    confirmButton = {
+                        Button(onClick = {
+                            confirmSolo = false
+                            onStart()
+                        }) { Text("Lancer quand même") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { confirmSolo = false }) { Text("Attendre") }
+                    }
+                )
+            }
             Button(
-                onClick = onStart,
+                onClick = { if (game.players.size == 1) confirmSolo = true else onStart() },
                 enabled = game.players.size >= QwixRules.MIN_PLAYERS_TO_START,
                 modifier = Modifier.fillMaxWidth()
             ) {
