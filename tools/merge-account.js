@@ -8,7 +8,8 @@
 //
 // La clé de service se télécharge dans la console Firebase :
 // Paramètres du projet > Comptes de service > Générer une nouvelle clé privée. Ne jamais la committer.
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
 
 const [keyPath, oldUid, newUid, flag] = process.argv.slice(2);
 if (!keyPath || !oldUid || !newUid) {
@@ -17,8 +18,8 @@ if (!keyPath || !oldUid || !newUid) {
 }
 const apply = flag === "--apply";
 
-admin.initializeApp({ credential: admin.credential.cert(require(require("path").resolve(keyPath))) });
-const db = admin.firestore();
+initializeApp({ credential: cert(require(require("path").resolve(keyPath))) });
+const db = getFirestore();
 
 const rename = (map, from, to) => {
   if (!map || !(from in map)) return map;
