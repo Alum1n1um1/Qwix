@@ -47,7 +47,7 @@ Flux : `view` (Compose) → `viewmodel` → `model/Database` → Firestore, puis
 ### Données Firestore
 
 - `Users/{uid}` : `uid`, `email`, `pseudo`.
-- `games/{id}` : un seul document contient tout l'état d'une partie : `status` (WAITING/PLAYING/FINISHED), `players` (ordre de jeu, sans limite de nombre), `playerNames`, `mode` (NORMAL/MIXED_COLORS/MIXED_NUMBERS/MIXED_ALL), `timed`, `layout.{red|yellow|green|blue}.{colors,values}` (feuille commune générée à la création), `currentPlayerIndex`, `phase`, `dice`, `deadline`, `colorDeadline`, `whiteDone`, `colorDone`, `pendingColor`, `activeCrossed`, `lockedRows`, `sheets.{uid}.{red|yellow|green|blue}.{crossed,locked}` et `sheets.{uid}.penalties`.
+- `games/{id}` : un seul document contient tout l'état d'une partie : `status` (WAITING/PLAYING/FINISHED), `players` (ordre de jeu, sans limite de nombre), `playerNames`, `mode` (NORMAL/MIXED_COLORS/MIXED_NUMBERS/MIXED_ALL), `timed`, `highlights` (surbrillance des cases jouables, `true` par défaut), `layout.{red|yellow|green|blue}.{colors,values}` (feuille commune générée à la création), `currentPlayerIndex`, `phase`, `dice`, `deadline`, `colorDeadline`, `whiteDone`, `colorDone`, `pendingColor`, `activeCrossed`, `lockedRows`, `sheets.{uid}.{red|yellow|green|blue}.{crossed,locked}` et `sheets.{uid}.penalties`.
 - Les requêtes évitent volontairement les index composites (`whereEqualTo` / `whereArrayContains` seuls, tri côté client).
 - Les règles de sécurité sont dans `firestore.rules`. Elles se collent à la main dans la console : il n'y a pas de déploiement via la CLI firebase.
 

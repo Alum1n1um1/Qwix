@@ -54,7 +54,7 @@ class Database(
     // ---------- Parties ----------
 
     /** Crée une partie dont [hostId] est le premier joueur, retourne son id. */
-    suspend fun createGame(name: String, mode: GameMode, allowDuplicates: Boolean, timed: Boolean, hostId: String, hostName: String): String {
+    suspend fun createGame(name: String, mode: GameMode, allowDuplicates: Boolean, timed: Boolean, highlights: Boolean, hostId: String, hostName: String): String {
         val doc = games.document()
         val game = Game(
             id = doc.id,
@@ -63,6 +63,7 @@ class Database(
             status = GameStatus.WAITING,
             mode = mode,
             timed = timed,
+            highlights = highlights,
             layout = QwixRules.generateLayout(mode, allowDuplicates),
             players = listOf(hostId),
             playerNames = mapOf(hostId to hostName),

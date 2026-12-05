@@ -64,6 +64,7 @@ class GameListViewModel(
         mode: GameMode,
         allowDuplicates: Boolean,
         timed: Boolean,
+        highlights: Boolean,
         onCreated: (String) -> Unit
     ) {
         viewModelScope.launch {
@@ -74,6 +75,7 @@ class GameListViewModel(
                     mode = mode,
                     allowDuplicates = allowDuplicates,
                     timed = timed,
+                    highlights = highlights,
                     hostId = myUid,
                     hostName = pseudo
                 )

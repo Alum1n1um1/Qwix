@@ -155,7 +155,8 @@ private fun WaitingRoom(game: Game, myUid: String, onStart: () -> Unit) {
     ) {
         Text(
             "Joueurs (${game.players.size}) · Mode : ${game.mode.label}" +
-                if (game.timed) " · avec chrono" else " · sans chrono",
+                (if (game.timed) " · avec chrono" else " · sans chrono") +
+                if (game.highlights) "" else " · sans surbrillance",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
         )
@@ -224,8 +225,10 @@ private fun PlayingContent(game: Game, vm: GameViewModel) {
     val isActive = game.currentPlayerId == me
 
     // Cases jouables : phase 1 (somme blanche) et phase 2 (blanc + couleur), en surbrillances distinctes.
-    val phase1 = if (step == PlayerStep.WHITE) QwixRules.whiteCells(game, me) else emptySet()
+    // Sans surbrillance (choix de l'hôte), rien n'est mis en évidence : les coups restent validés par les règles.
+    val phase1 = if (game.highlights && step == PlayerStep.WHITE) QwixRules.whiteCells(game, me) else emptySet()
     val colorNow = when {
+        !game.highlights -> emptySet()
         step == PlayerStep.COLOR -> QwixRules.colorCells(game, me)
         step == PlayerStep.WHITE && isActive -> QwixRules.colorCells(game, me)
         else -> emptySet()

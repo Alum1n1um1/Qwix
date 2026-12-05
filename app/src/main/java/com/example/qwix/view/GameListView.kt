@@ -147,9 +147,9 @@ fun GameListScreen(
         CreateGameDialog(
             defaultName = vm.defaultGameName(pseudo),
             onDismiss = { showCreate = false },
-            onCreate = { name, mode, allowDuplicates, timed ->
+            onCreate = { name, mode, allowDuplicates, timed, highlights ->
                 showCreate = false
-                vm.createGame(name, mode, allowDuplicates, timed, onOpenGame)
+                vm.createGame(name, mode, allowDuplicates, timed, highlights, onOpenGame)
             }
         )
     }
@@ -219,7 +219,7 @@ private fun OpenGameCard(game: Game, onJoin: () -> Unit) {
                 Text(game.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "Hôte : ${game.nameOf(game.hostId)} · Mode : ${game.mode.label}" +
-                        if (game.timed) " · chrono" else "",
+                        (if (game.timed) " · chrono" else "") + if (game.highlights) "" else " · sans surbrillance",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -238,13 +238,14 @@ private fun OpenGameCard(game: Game, onJoin: () -> Unit) {
 private fun CreateGameDialog(
     defaultName: String,
     onDismiss: () -> Unit,
-    onCreate: (name: String, mode: GameMode, allowDuplicates: Boolean, timed: Boolean) -> Unit
+    onCreate: (name: String, mode: GameMode, allowDuplicates: Boolean, timed: Boolean, highlights: Boolean) -> Unit
 ) {
     // null = nom par défaut affiché ; il s'efface dès que le créateur touche le champ.
     var name by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf(GameMode.NORMAL) }
     var allowDuplicates by rememberSaveable { mutableStateOf(true) }
     var timed by rememberSaveable { mutableStateOf(false) }
+    var highlights by rememberSaveable { mutableStateOf(true) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -277,6 +278,23 @@ private fun CreateGameDialog(
                         )
                     }
                     Switch(checked = timed, onCheckedChange = null)
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(value = highlights, onValueChange = { highlights = it }, role = Role.Switch),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Surbrillance des cases", fontWeight = FontWeight.Bold)
+                        Text(
+                            if (highlights) "Les cases jouables sont mises en évidence."
+                            else "Aucune aide : à chacun de trouver où cocher.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(checked = highlights, onCheckedChange = null)
                 }
                 Text("Mode de jeu")
                 Column(Modifier.selectableGroup()) {
@@ -322,7 +340,7 @@ private fun CreateGameDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onCreate(name ?: "", mode, allowDuplicates, timed) }) { Text("Créer") }
+            Button(onClick = { onCreate(name ?: "", mode, allowDuplicates, timed, highlights) }) { Text("Créer") }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Annuler") }

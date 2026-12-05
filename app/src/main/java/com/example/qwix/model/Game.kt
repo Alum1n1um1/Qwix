@@ -120,6 +120,8 @@ data class Game(
     val layout: SheetLayout = SheetLayout.NORMAL,
     /** Partie avec chrono (10 s pour lancer, 30 s par phase). Sans chrono, les échéances restent à 0. */
     val timed: Boolean = false,
+    /** Cases jouables mises en surbrillance (désactivable à la création pour corser le jeu). */
+    val highlights: Boolean = true,
     /** Ordre de jeu. */
     val players: List<String> = emptyList(),
     val playerNames: Map<String, String> = emptyMap(),

@@ -161,6 +161,7 @@ class QwixRulesTest {
             createdAt = 42L,
             mode = GameMode.MIXED_ALL,
             timed = true,
+            highlights = false,
             colorDeadline = 123L,
             pendingColor = Cell(QwixColor.YELLOW, 9),
             layout = QwixRules.generateLayout(GameMode.MIXED_ALL, random = Random(7))
