@@ -254,6 +254,7 @@ private fun PlayingContent(game: Game, vm: GameViewModel) {
                 phase1Cells = phase1,
                 phase2Cells = phase2,
                 bothCells = both,
+                clickAll = !game.highlights && (step == PlayerStep.WHITE || step == PlayerStep.COLOR),
                 pendingCell = if (isActive) game.pendingColor else null,
                 onCellClick = vm::cross
             )

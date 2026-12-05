@@ -70,6 +70,8 @@ fun ScoreSheetView(
     phase1Cells: Set<Cell> = emptySet(),
     phase2Cells: Set<Cell> = emptySet(),
     bothCells: Set<Cell> = emptySet(),
+    /** Parties sans surbrillance : toute case non cochée est cliquable (les règles valident le coup). */
+    clickAll: Boolean = false,
     pendingCell: Cell? = null
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -83,6 +85,7 @@ fun ScoreSheetView(
                 phase1Cells = phase1Cells,
                 phase2Cells = phase2Cells,
                 bothCells = bothCells,
+                clickAll = clickAll,
                 pendingCell = pendingCell,
                 onCellClick = onCellClick
             )
@@ -101,6 +104,7 @@ private fun SheetRow(
     phase1Cells: Set<Cell>,
     phase2Cells: Set<Cell>,
     bothCells: Set<Cell>,
+    clickAll: Boolean,
     pendingCell: Cell?,
     onCellClick: (QwixColor, Int) -> Unit
 ) {
@@ -138,6 +142,7 @@ private fun SheetRow(
                     else -> CellHighlight.NONE
                 },
                 cellColor = cell.color,
+                clickable = clickAll && !crossed,
                 onClick = { onCellClick(color, n) },
                 modifier = Modifier.weight(1f)
             )
@@ -176,6 +181,7 @@ private fun SheetCell(
     pending: Boolean,
     highlight: CellHighlight,
     cellColor: QwixColor,
+    clickable: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -207,6 +213,8 @@ private fun SheetCell(
         cellModifier = cellModifier
             .border(2.5.dp, borderColor.copy(alpha = pulse), shape)
             .clickable(onClick = onClick)
+    } else if (clickable) {
+        cellModifier = cellModifier.clickable(onClick = onClick)
     }
 
     Box(cellModifier, contentAlignment = Alignment.Center) {
